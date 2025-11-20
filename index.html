@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برنامج الأبراج والتوقيت المحلي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="updateDateTime(); setInterval(updateDateTime, 1000); populateZodiacDropdowns(); setupPrayerTimes()">
+    <header>
+        <h1>برنامج عالم الأبراج والتوقيت المحلي</h1>
+        <div id="datetime-info">
+            <span id="current-day"></span>, <span id="current-date"></span>
+            <span id="current-time"></span>
+        </div>
+    </header>
+
+    <main>
+        <section id="discover-sign-section" class="card-section">
+            <h2>✨ اكتشف برجك</h2>
+            <label for="birthdate-sign-input">أدخل تاريخ ميلادك:</label>
+            <input type="date" id="birthdate-sign-input">
+            <button onclick="discoverZodiacSign()">اعرف برجك الآن</button>
+            <div id="discovered-sign-result" class="result-box">
+                <p>سيظهر برجك الفلكي بمجرد إدخال تاريخ الميلاد.</p>
+            </div>
+        </section>
+        
+        <section id="prayer-times-section" class="card-section">
+            <h2>🕌 مواقيت الصلاة (القاهرة)</h2>
+            <div id="prayer-times-display">
+                </div>
+            
+            <div class="control-toggle">
+                <label for="azan-toggle">تفعيل تنبيه الأذان (صوت):</label>
+                <input type="checkbox" id="azan-toggle" checked onchange="toggleAzanAlerts()">
+            </div>
+            
+            <audio id="azan-audio" src="https://www.islamicfinder.us/adhan/Adhan-Fajr.mp3" preload="auto"></audio>
+        </section>
+        
+        <section id="tasbeeh-reminder-section" class="card-section">
+            <h2>📿 تذكير التسبيح والتشهد</h2>
+            <div class="control-toggle">
+                <label for="tasbeeh-toggle">تفعيل/إيقاف تذكير التسبيحات:</label>
+                <input type="checkbox" id="tasbeeh-toggle" checked onchange="toggleTasbeehReminder()">
+            </div>
+            <div id="tasbeeh-message" class="result-box neutral">
+                <p>يتم التذكير حالياً بالصوت والرسالة كل فترة (محاكاة).</p>
+            </div>
+            
+            <audio id="tasbeeh-audio" src="" preload="auto"></audio>
+        </section>
+
+        <section id="zodiac-info-section" class="card-section">
+            <h2>🔭 معلومات الأبراج</h2>
+            <label for="zodiac-select">اختر برجك لعرض الشرح:</label>
+            <select id="zodiac-select" onchange="displayZodiacInfo()">
+                <option value="" disabled selected>--- اختر برجاً ---</option>
+            </select>
+            <div id="zodiac-details" class="result-box">
+                <p>اختر برجاً من القائمة المنسدلة لعرض خصائصه وشرحه.</p>
+            </div>
+        </section>
+
+        <section id="compatibility-section" class="card-section">
+            <h2>🤝 توافق الأبراج</h2>
+            <div class="compatibility-inputs">
+                <div>
+                    <label for="sign1">البرج الأول:</label>
+                    <select id="sign1"></select>
+                </div>
+                <div>
+                    <label for="sign2">البرج الثاني:</label>
+                    <select id="sign2"></select>
+                </div>
+                <button onclick="checkCompatibility()">تحقق من التوافق</button>
+            </div>
+            <div id="compatibility-result" class="result-box">
+                <p>اختر برجين لمعرفة مدى توافقهما والأسباب.</p>
+            </div>
+        </section>
+
+        <section id="daily-horoscope-section" class="card-section">
+            <h2>✨ حظك اليوم</h2>
+            <button onclick="generateDailyHoroscope()">اعرف حظك</button>
+            <div id="horoscope-result" class="result-box">
+                <p>اضغط على الزر لاستعراض جملة الحظ لهذا اليوم.</p>
+            </div>
+        </section>
+        
+        <section id="age-calculator-section" class="card-section">
+            <h2>🎂 حاسبة العمر</h2>
+            <p>أدخل تاريخ ميلادك:</p>
+            <input type="date" id="birthdate-input">
+            <button onclick="calculateAge()">احسب العمر</button>
+            <div id="age-result" class="result-box">
+                <p>سيظهر عمرك بالسنوات والأشهر والأيام.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        مع تحيات: المبرمج أمير لمعي
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

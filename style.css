@@ -1,0 +1,148 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    direction: rtl; 
+    text-align: right;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: white;
+    padding: 15px 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+#datetime-info {
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+main {
+    max-width: 1200px;
+    margin: 25px auto;
+    padding: 0 15px;
+    /* تنسيق الشبكة لتوزيع الأقسام بشكل جيد */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.card-section {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    color: #8e44ad;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+label, p {
+    margin-top: 10px;
+    display: block;
+    font-size: 0.95em;
+}
+
+select, input[type="date"], button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 1em;
+}
+
+select, input[type="date"] {
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+}
+
+button {
+    background-color: #9b59b6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #7d3c98;
+}
+
+/* تنسيق التبديل (Toggle) */
+.control-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding: 10px 0;
+    border-top: 1px dashed #eee;
+}
+.control-toggle input[type="checkbox"] {
+    width: auto;
+}
+
+/* تنسيق مواقيت الصلاة */
+#prayer-times-display div {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px dotted #ddd;
+    font-size: 1.1em;
+}
+#prayer-times-display span.time {
+    font-weight: bold;
+    color: #3498db;
+}
+
+/* صندوق النتائج */
+.result-box {
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #f0f0ff;
+    border: 1px solid #dcdcdc;
+    min-height: 80px;
+    text-align: right;
+    line-height: 1.6;
+}
+
+.result-box.compatible { background-color: #d4edda; border-color: #28a745; color: #155724; }
+.result-box.incompatible { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+.result-box.neutral { background-color: #fff3cd; border-color: #ffc107; color: #856404; }
+
+/* توافق الأبراج */
+.compatibility-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+.compatibility-inputs > div {
+    flex-grow: 1;
+    min-width: 130px;
+}
+.compatibility-inputs button {
+    flex-grow: 1;
+    min-width: 100px;
+}
+
+/* تنسيق التذييل لحقوق المبرمج */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #333;
+    color: #ccc;
+    font-size: 0.9em;
+    margin-top: 30px;
+}
